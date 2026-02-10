@@ -1,0 +1,43 @@
+@if (project(); as project) {
+  <section class="container py-5 mt-4">
+    <div class="animate-fade-in">
+      <a routerLink="/portfolio" class="btn-back mb-4 d-inline-flex align-items-center gap-2">
+        <i class="bi bi-arrow-left"></i> Volver a Proyectos
+      </a>
+
+      <div class="glass-panel p-4 p-md-5 mt-3">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-6">
+            <div class="project-image-wrapper">
+              <img [src]="project.image" [alt]="project.title" class="project-detail-img" />
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <span class="badge-date">{{ project.date | date: 'MMMM yyyy' }}</span>
+            <h1 class="display-5 fw-bold mt-2">
+              {{ project.title | uppercase }}
+            </h1>
+            <p class="project-description mt-4">
+              {{ project.longDescription }}
+            </p>
+
+            <div class="tech-tags mt-4">
+              @for (tech of project.technologies; track tech) {
+                <span class="tech-tag">{{ tech }}</span>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="container py-5 mt-5 text-center">
+    <div class="glass-panel p-5 animate-fade-in">
+      <i class="bi bi-exclamation-triangle fs-1 text-gradient"></i>
+      <h2 class="mt-3 fw-bold">Proyecto no encontrado</h2>
+      <p style="color: var(--text-dim);">El proyecto que buscas no existe.</p>
+      <a routerLink="/portfolio" class="btn btn-custom mt-3">Ver todos los proyectos</a>
+    </div>
+  </section>
+}

@@ -1,0 +1,17 @@
+<section class="container py-5 mt-4">
+  <div class="text-center mb-5 animate-fade-in">
+    <h2 class="fw-bold display-5">Mis <span class="text-gradient">Proyectos</span></h2>
+    <p class="text-dim mt-3" style="color: var(--text-dim);">Una colección de los trabajos que he realizado</p>
+  </div>
+
+  <div class="row g-4">
+    @for (project of projects; track project.id) {
+      <div class="col-md-4 animate-fade-in" [style.animation-delay]="($index * 0.15) + 's'">
+        <app-project-card
+          [project]="project"
+          (projectSelected)="onProjectSelected($event)"
+        />
+      </div>
+    }
+  </div>
+</section>

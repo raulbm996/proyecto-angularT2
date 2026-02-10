@@ -1,0 +1,133 @@
+<section class="container py-5 mt-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="text-center mb-5 animate-fade-in">
+        <h2 class="fw-bold display-5">
+          Hablemos de tu <span class="text-gradient">Proyecto</span>
+        </h2>
+        <p class="mt-3" style="color: var(--text-dim);">
+          ¿Tienes una idea en mente? ¡Me encantaría escucharte!
+        </p>
+      </div>
+
+      <div class="row g-4 mb-5 animate-fade-in" style="animation-delay: 0.2s;">
+        <div class="col-md-4">
+          <div class="glass-panel p-4 text-center contact-info-card">
+            <i class="bi bi-envelope-fill fs-2 icon-primary"></i>
+            <h6 class="mt-3 fw-bold">Email</h6>
+            <a href="mailto:raulborerguero166@gmail.com" class="contact-link">raulborerguero166&#64;gmail.com</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="glass-panel p-4 text-center contact-info-card">
+            <i class="bi bi-github fs-2 icon-primary"></i>
+            <h6 class="mt-3 fw-bold">GitHub</h6>
+            <a href="https://github.com/raulbm996" target="_blank" rel="noopener noreferrer" class="contact-link">raulbm996</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="glass-panel p-4 text-center contact-info-card">
+            <i class="bi bi-linkedin fs-2 icon-primary"></i>
+            <h6 class="mt-3 fw-bold">LinkedIn</h6>
+            <a href="https://linkedin.com/in/raulborreguero" target="_blank" rel="noopener noreferrer" class="contact-link">Raúl Borreguero</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel p-4 p-md-5 animate-fade-in" style="animation-delay: 0.4s;">
+        <h4 class="fw-bold mb-4 text-center">Envíame un <span class="text-gradient">mensaje</span></h4>
+
+        @if (successMessage) {
+          <div class="alert alert-success text-center" role="alert">
+            {{ successMessage }}
+          </div>
+        }
+
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+        <!-- Nombre -->
+        <div class="mb-3">
+          <label for="name" class="form-label">Nombre</label>
+          <input
+            type="text"
+            id="name"
+            class="form-control"
+            formControlName="name"
+            placeholder="Tu nombre completo"
+            [class.is-invalid]="submitted && contactForm.get('name')?.invalid"
+            [class.is-valid]="submitted && contactForm.get('name')?.valid"
+          />
+          @if (submitted && contactForm.get('name')?.hasError('required')) {
+            <div class="invalid-feedback">El nombre es obligatorio.</div>
+          }
+          @if (submitted && contactForm.get('name')?.hasError('minlength')) {
+            <div class="invalid-feedback">El nombre debe tener al menos 3 caracteres.</div>
+          }
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input
+            type="email"
+            id="email"
+            class="form-control"
+            formControlName="email"
+            placeholder="tu@email.com"
+            [class.is-invalid]="submitted && contactForm.get('email')?.invalid"
+            [class.is-valid]="submitted && contactForm.get('email')?.valid"
+          />
+          @if (submitted && contactForm.get('email')?.hasError('required')) {
+            <div class="invalid-feedback">El email es obligatorio.</div>
+          }
+          @if (submitted && contactForm.get('email')?.hasError('email')) {
+            <div class="invalid-feedback">Introduce un email válido.</div>
+          }
+        </div>
+
+        <!-- Asunto -->
+        <div class="mb-3">
+          <label for="subject" class="form-label">Asunto</label>
+          <input
+            type="text"
+            id="subject"
+            class="form-control"
+            formControlName="subject"
+            placeholder="Asunto del mensaje"
+            [class.is-invalid]="submitted && contactForm.get('subject')?.invalid"
+            [class.is-valid]="submitted && contactForm.get('subject')?.valid"
+          />
+          @if (submitted && contactForm.get('subject')?.hasError('required')) {
+            <div class="invalid-feedback">El asunto es obligatorio.</div>
+          }
+        </div>
+
+        <!-- Mensaje -->
+        <div class="mb-3">
+          <label for="message" class="form-label">Mensaje</label>
+          <textarea
+            id="message"
+            class="form-control"
+            formControlName="message"
+            rows="5"
+            placeholder="Escribe tu mensaje aquí..."
+            [class.is-invalid]="submitted && contactForm.get('message')?.invalid"
+            [class.is-valid]="submitted && contactForm.get('message')?.valid"
+          ></textarea>
+          @if (submitted && contactForm.get('message')?.hasError('required')) {
+            <div class="invalid-feedback">El mensaje es obligatorio.</div>
+          }
+          @if (submitted && contactForm.get('message')?.hasError('minlength')) {
+            <div class="invalid-feedback">El mensaje debe tener al menos 10 caracteres.</div>
+          }
+        </div>
+
+          <div class="text-center">
+            <button type="submit" class="btn btn-custom btn-lg px-5">
+              <i class="bi bi-send me-2"></i>Enviar Mensaje
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
