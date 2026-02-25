@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Presentación Portfolio Angular</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reset.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/black.min.css" id="theme">
+    <style>
+        .reveal h1, .reveal h2, .reveal h3 {
+            color: #dd0031; /* Angular red */
+            text-transform: none;
+            text-shadow: 0 0 10px rgba(221, 0, 49, 0.4);
+        }
+        .reveal p, .reveal li {
+            font-size: 0.8em;
+            text-align: left;
+        }
+        .reveal h2 {
+            font-size: 1.8em;
+        }
+        .glass-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <!-- Slide 1 -->
+            <section>
+                <h2>Portfolio Personal</h2>
+                <h3>Desarrollado en Angular 21</h3>
+                <p style="text-align: center; margin-top: 50px; font-size: 1em;"><strong>Raúl Borreguero</strong></p>
+                <p style="text-align: center; color: #aaa;">Presentación de Proyecto</p>
+            </section>
+
+            <!-- Slide 2 -->
+            <section>
+                <section>
+                    <h2>1. Introducción</h2>
+                    <p style="text-align: center;">Plataforma profesional para mostrar mis proyectos y mis habilidades técnicas.</p>
+                </section>
+                <section>
+                    <h2>Características Visuales</h2>
+                    <ul class="glass-box">
+                        <li><strong>Moderno y Rápido:</strong> Arquitectura SPA (Single Page Application).</li>
+                        <li><strong>Estética Dark Theme:</strong> Tema oscuro profesional y elegante.</li>
+                        <li><strong>Glassmorphism:</strong> Uso de fondos translúcidos, cristales esmerilados y desenfoques.</li>
+                        <li><strong>Animaciones:</strong> Transiciones CSS suaves y dinámicas para dar vida a la interfaz.</li>
+                    </ul>
+                </section>
+            </section>
+
+            <!-- Slide 3 -->
+            <section>
+                <h2>2. Tecnologías Clave</h2>
+                <br>
+                <ul>
+                    <li><strong style="color: #dd0031">Angular 21:</strong> Framework principal, código tipado, fuertemente organizado y muy escalable.</li>
+                    <li style="margin-top: 15px;"><strong style="color: #3178C6">TypeScript (v5.8):</strong> Seguridad de código, prevención de errores y tipado inteligente.</li>
+                    <li style="margin-top: 15px;"><strong style="color: #7952B3">Bootstrap 5:</strong> Sistema de Grid 100% responsive y utilidades visuales rápidas.</li>
+                    <li style="margin-top: 15px;"><strong>SCSS (Sass):</strong> Hojas de estilo potenciadas con variables, anidamiento y diseños modulares.</li>
+                </ul>
+            </section>
+
+            <!-- Slide 4 -->
+            <section>
+                <section>
+                    <h2>3. Estructura y Vistas (Pages)</h2>
+                    <p style="text-align: center;">El flujo principal está compuesto por 4 pantallas:</p>
+                    <br>
+                </section>
+                <section>
+                    <h2>Secciones de la App</h2>
+                    <div class="glass-box">
+                        <ul>
+                            <li><strong>Home:</strong> Presentación, bloque "Sobre Mí" y listado visual de herramientas clave.</li>
+                            <li style="margin-top: 15px;"><strong>Portfolio:</strong> Un sistema de tarjetas (cards) interactivo que agrupa todos mis proyectos.</li>
+                            <li style="margin-top: 15px;"><strong>Project-Detail:</strong> Una pantalla generada dinámicamente para ver los entresijos de cada proyecto en particular.</li>
+                            <li style="margin-top: 15px;"><strong>Contact:</strong> Formulario de contacto interactivo y seguro.</li>
+                        </ul>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Slide 5 -->
+            <section>
+                <h2>4. Componentes Independientes (Standalone)</h2>
+                <div class="glass-box">
+                    <p>La app utiliza la estructura Standalone de Angular 21, prescindiendo del clásico <code>app.module.ts</code> para reducir código y complejidad. Componentes clave:</p>
+                    <ul>
+                        <li><strong style="color: #4CAF50">Navbar:</strong> Barra superior con efecto "Sticky" + "Glassmorphism". Usa <code>RouterLinkActive</code>.</li>
+                        <li style="margin-top: 15px;"><strong style="color: #2196F3">Project-Card:</strong> Altamente técnico. Utiliza <code>@Input({required:true})</code> para inyección de datos estrictos, <code>@Output</code> para emisión de eventos y Pipes como el <code>UpperCase</code> o <code>DatePipe</code>.</li>
+                        <li style="margin-top: 15px;"><strong style="color: #FF9800">Footer:</strong> Diseño limpio y simple como cierre estructural de la web.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Slide 6 -->
+            <section>
+                <h2>5. Rendimiento: Enrutamiento Inteligente</h2>
+                <br>
+                <ul class="glass-box">
+                    <li><strong>Lazy Loading (Carga Perezosa):</strong> <br>
+                        Aplicado a la pantalla de los detalles usando la instrucción <code>loadComponent</code> en las rutas (<code>app.routes.ts</code>).
+                    </li>
+                    <li style="margin-top: 20px;"><strong>Ventaja directa:</strong> <br>
+                        El peso total de esa pantalla no se descarga cuando el usuario entra a la web, sino única y exclusivamente cuando el usuario decide ver un proyecto en específico. El rendimiento inicial de la web (Performance) mejora drásticamente.
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Slide 7 -->
+            <section>
+                <h2>6. Detalles Extras</h2>
+                <br>
+                <ul>
+                    <li>Servicio inyectable centralizado (<code>portfolio.service.ts</code>).</li>
+                    <li style="margin-top: 15px;">Diseño adaptado para móviles (<strong>Mobile First</strong>).</li>
+                    <li style="margin-top: 15px;">Validación de datos estructurada gracias a <strong>Reactive Forms</strong> de Angular.</li>
+                    <li style="margin-top: 15px;">Botón con funcionalidad de descarga optimizada para entregar el Currículum Vital al instante.</li>
+                </ul>
+            </section>
+
+            <!-- Slide 8 -->
+            <section>
+                <h2>Conclusión</h2>
+                <div class="glass-box">
+                    <p style="text-align: center; font-size: 1.1em;">He construido una Single Page Application robusta, mantenible y muy vistosa gráficamente.</p>
+                    <p style="text-align: center; margin-top: 20px;">Sirve como demostración tangible de mi dominio sobre el framework Angular 21, su integración con TypeScript y la maquetación web moderna y dinámica.</p>
+                </div>
+                <h3 style="margin-top: 40px; color: #fff;">¡Gracias por su atención!</h3>
+            </section>
+        </div>
+    </div>
+
+    <!-- Script de Reveal.js para la presentación de diapositivas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
+    <script>
+        Reveal.initialize({
+            controls: true,
+            progress: true,
+            center: true,
+            hash: true,
+            transition: 'slide' // Efecto visual: none/fade/slide/convex/concave/zoom
+        });
+    </script>
+</body>
+</html>
